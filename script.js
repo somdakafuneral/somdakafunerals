@@ -36,8 +36,8 @@ render();
 
 try{(function(){
 var SC=[
-{c:['#1b3a4b','#8a5560','#f0b45a'],sx:800,sy:390,sr:70,sc:'#ffd98a',h:['#2f5058','#21404a','#10282e'],dv:1,f:fam(560,'#0b1c20',1.5,505),m:['#c27a12','#e8b04a'],w:['When the worst happens, your family','shouldn’t have to find the money.','Funeral cover for the people you love, arranged from your phone in minutes. No branch visit, no paperwork queue.'],t:'A new day, and a family looked after'},
-{c:['#0f2a30','#1c6b66','#9bd8cc'],sx:290,sy:190,sr:54,sc:'#f3fbf8',h:['#2a7f78','#1c615c','#0f3d3f'],dv:1,f:pair(650,'#0b2326',1.5,505),m:['#17766f','#3fb3a8'],w:['Peace of mind for','every person you love.','Cover yourself and up to 9 dependants on one policy, with cover up to R50,000.'],t:'Peace of mind, whatever tomorrow brings'},
+{c:['#1b3a4b','#8a5560','#f0b45a'],sx:800,sy:390,sr:70,sc:'#ffd98a',h:['#2f5058','#21404a','#10282e'],f:fam(560,'#0b1c20',1.5,505),m:['#c27a12','#e8b04a'],w:['When the worst happens, your family','shouldn’t have to find the money.','Funeral cover for the people you love, arranged from your phone in minutes. No branch visit, no paperwork queue.'],t:'A new day, and a family looked after'},
+{c:['#0f2a30','#1c6b66','#9bd8cc'],sx:290,sy:190,sr:54,sc:'#f3fbf8',h:['#2a7f78','#1c615c','#0f3d3f'],f:pair(650,'#0b2326',1.5,505),m:['#17766f','#3fb3a8'],w:['Peace of mind for','every person you love.','Cover yourself and up to 9 dependants on one policy, with cover up to R50,000.'],t:'Peace of mind, whatever tomorrow brings'},
 {c:['#1a1838','#6b3f6e','#e08a5a'],sx:930,sy:430,sr:80,sc:'#ffb27a',h:['#3c2650','#2a1b3e','#160f26'],f:tree(470,505,1.5,'#150e22')+P(580,505,1.6,'#150e22'),m:['#7b4a95','#c27ab8'],w:['You don’t have to face','the hardest night alone.','Call us when you need help. We’ll guide your family through every step, with care.'],t:'Comfort in the hardest evenings'},
 {c:['#05080c','#120d09','#2a1a08'],candle:1,h:['#17120d','#0f0b08','#080605'],m:['#b5521b','#e69a3c'],w:['Honour the life.','Protect the family it leaves behind.','Plan ahead with funeral cover up to R50,000, and arrange it from your phone.'],t:'A light that stays with your family'}];
 var hp=['M0 470C200 420 380 455 560 432S900 400 1200 450V600H0Z','M0 510C220 470 420 520 640 490S1000 450 1200 500V600H0Z','M0 560C260 530 520 570 760 545S1050 525 1200 550V600H0Z'];
@@ -101,35 +101,6 @@ var els=document.querySelectorAll('section h2,.lead,.card,.steps li,.check li,.p
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var e=x.target;e.classList.add('in');io.unobserve(e);setTimeout(function(){e.classList.remove('rv','in')},1000);e.querySelectorAll&&e.querySelectorAll('[data-n]').forEach(cnt)}})},{threshold:.15});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.remove('rv')});document.querySelectorAll('[data-n]').forEach(cnt)}
 var st=document.querySelector('.steps');if(st){if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){st.classList.add('go');o.disconnect()}},{threshold:.45}).observe(st)}else st.classList.add('go')}
 })()}catch(e){console.error(e)}
-
-try{(function(){
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var S='fill="#fff" stroke="#9db4b0" stroke-width="1.2" stroke-linejoin="round"',W='<path d="M44 28C40 14 30 4 16 3C22 12 26 22 34 32Z" '+S+'/>';
-var d=document.createElement('div');d.className='dove';d.setAttribute('aria-hidden','true');
-d.innerHTML='<svg viewBox="0 0 80 60"><g class="wing far" opacity=".85">'+W+'</g><path d="M20 30L3 24L6 32L3 40L21 36Z" '+S+'/><ellipse cx="40" cy="32" rx="22" ry="11" '+S+'/><circle cx="62" cy="24" r="7" '+S+'/><g class="wing">'+W+'</g><path d="M68 23L75 25L68 27Z" fill="#e0a43a"/><circle cx="64" cy="22" r="1.3" fill="#12262b"/><path d="M36 43V52M44 43V52" stroke="#d98f6a" stroke-width="2" stroke-linecap="round"/></svg>';
-document.body.appendChild(d);
-var sv=d.firstChild,busy=false;
-function face(f,s,ms){sv.style.transition='transform '+(ms||0)+'ms';sv.style.transform='scale('+f*s+','+s+')'}
-function go(x,y,ms,e){d.style.transition=ms?'transform '+ms+'ms '+e+',opacity .6s':'opacity .6s';d.style.transform='translate('+x+'px,'+y+'px)'}
-function pick(){var L=[].filter.call(document.querySelectorAll('.card,.finder,.stats,blockquote,.tile,.pic,.check li,.steps li,details'),function(e){var r=e.getBoundingClientRect();return r.width>130&&r.top>110&&r.top<innerHeight-90&&r.left>=0&&r.right<=innerWidth});return L[Math.floor(Math.random()*L.length)]}
-function cycle(){
- if(busy||document.hidden)return;var t=pick();if(!t)return;busy=true;
- var r=t.getBoundingClientRect(),sx=scrollX,sy=scrollY,tx=sx+r.left+10+Math.random()*(r.width-84),ty=sy+r.top-41,dir=Math.random()<.5?-1:1;
- var x0=Math.max(sx+10,Math.min(sx+innerWidth-74,tx-dir*(200+Math.random()*120))),y0=Math.max(sy+100,ty-110-Math.random()*60),f=x0<tx?1:-1;
- d.classList.add('fly');d.style.transition='none';d.style.opacity=0;d.style.transform='translate('+x0+'px,'+y0+'px)';face(f,.15,0);void d.offsetWidth;
- d.style.opacity=1;face(f,1,600);
- setTimeout(function(){go(tx,ty,1700,'cubic-bezier(.4,0,.2,1)')},500);
- setTimeout(function(){d.classList.remove('fly')},2200);
- setTimeout(function(){
-  var fa=Math.random()<.5?-1:1;face(fa,1,300);d.classList.add('fly');
-  go(fa>0?scrollX+innerWidth+60:scrollX-130,scrollY-90,2300,'cubic-bezier(.5,0,.9,.6)');
-  setTimeout(function(){d.style.opacity=0},1800);
-  setTimeout(function(){d.classList.remove('fly');busy=false},2500);
- },7200);
-}
-setTimeout(cycle,3500);setInterval(cycle,10000);
-})()}catch(e){console.error(e)}
-
 /* Stats counters: count one by one, each from 0 to its target, once per page load */
 try{(function(){
 var box=document.querySelector('.stats');if(!box)return;

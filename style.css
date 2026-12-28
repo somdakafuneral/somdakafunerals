@@ -46,8 +46,6 @@ header .btn{min-height:44px;padding:0 18px}
 #pp{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.25);color:#fff;cursor:pointer;font-size:.8rem;margin-left:6px}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.6s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1,1)}35%{transform:scale(1.07,.93) rotate(-1.5deg)}70%{transform:scale(.95,1.06) rotate(1.5deg)}}
-.dv{animation:drift 9s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(60px,-18px)}}
 .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}}
 .hero p.sub{font-size:1.2rem;margin-top:18px;color:#c4d6d3;max-width:46ch}
@@ -238,11 +236,6 @@ html{overflow-x:clip}
 .fab .f-wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:fpulse 2.2s ease-out infinite}
 @keyframes fpulse{to{transform:scale(1.55);opacity:0}}
 @media(max-width:600px){.fab{gap:10px}.fab a{width:46px;height:46px}.fab svg{width:22px;height:22px}.fab a span{display:none}}
-.dove{position:absolute;left:0;top:0;width:64px;height:48px;z-index:35;pointer-events:none;opacity:0;filter:drop-shadow(0 5px 5px rgba(15,42,48,.3))}
-.dove svg{width:100%;height:100%;overflow:visible}
-.dove .wing{transform-box:view-box;transform-origin:42px 28px;transform:rotate(-45deg)}
-.dove.fly .wing{animation:flap .3s ease-in-out infinite alternate}.dove.fly .wing.far{animation-delay:.1s}
-@keyframes flap{from{transform:rotate(38deg)}to{transform:rotate(-80deg)}}
 
 /* Brand logo */
 .brand .logo{height:46px;width:46px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 4px 12px -4px rgba(15,42,48,.45);transition:transform .35s}
